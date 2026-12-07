@@ -1,7 +1,7 @@
 // 自动生成：python3 scripts/build_data.py（来源 data/courses.source.json），请勿手改。
 window.COURSE_DATA = {
  "schema": 2,
- "sources": "主线与课堂拓展：自定；老师补强：豆包推荐课单（2026.11.05，见 SOURCE_COURSES.md）",
+ "sources": "主线与课堂拓展：自定；老师补强：豆包推荐课单（2026.11.05，见 SOURCE_COURSES.md）；AI 应用线：X 帖 @meijiangAI 的清单，逐门核实后收录（2026.12.07）",
  "tiers": [
   {
    "id": "main",
@@ -84,6 +84,13 @@ window.COURSE_DATA = {
    "name": "硬件与 PCB",
    "caption": "从器件到自己的小板",
    "color": "green"
+  },
+  {
+   "id": "ai-agent",
+   "tier": "upskill",
+   "name": "AI 应用 / Agent",
+   "caption": "Claude / MCP / Agent 开发的官方与开源课，全部选学、不计入进度",
+   "color": "blue"
   }
  ],
  "courses": [
@@ -3325,6 +3332,856 @@ window.COURSE_DATA = {
    },
    "tier": "upskill",
    "requiredMinutes": 746
+  },
+  {
+   "id": "claude-api",
+   "track": "ai-agent",
+   "short": "Claude API 开发",
+   "title": "Building with the Claude API（Anthropic 官方）",
+   "teacher": "Anthropic Academy",
+   "platform": "Anthropic Skilljar（免费）",
+   "role": "elective",
+   "roleLabel": "优先选学",
+   "links": [
+    {
+     "label": "Anthropic Skilljar 官方课（免费，需注册）",
+     "url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api",
+     "kind": "official",
+     "primary": true
+    },
+    {
+     "label": "Coursera 同名版本（约 13 小时，证书需付费）",
+     "url": "https://www.coursera.org/learn/building-with-the-claude-api",
+     "kind": "docs"
+    }
+   ],
+   "note": "帖子第 18 条的官方免费版：覆盖 API、提示评测、工具调用、RAG、MCP、Claude Code 与 Agent 工作流，是这条 AI 线的主干。已熟悉 Claude Code / MCP 的话，可只看评测、工具调用和 Agent 工作流几章。",
+   "outlineSource": "custom",
+   "outlineNote": "章节取自 Skilljar 官方目录（共 86 个小节）；时长按 Coursera 版 7 个模块共 13 小时摊分，是估计值",
+   "outline": [
+    {
+     "id": "capi-basics",
+     "title": "入门与访问 API：模型概览、API key、多轮对话、system prompt、temperature、流式、结构化输出",
+     "minutes": 120,
+     "ref": {
+      "url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api",
+      "label": "含入门与首测"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "capi-eval",
+     "title": "提示评测：评测流程、测试集生成、模型打分与代码打分",
+     "minutes": 64,
+     "ref": {
+      "url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "capi-prompt",
+     "title": "提示工程技巧：清晰直接、具体、XML 标签、示例",
+     "minutes": 56,
+     "ref": {
+      "url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "capi-tools",
+     "title": "工具调用：schema、消息块、多轮、多工具、文本编辑与网页搜索工具",
+     "minutes": 106,
+     "ref": {
+      "url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "capi-features",
+     "title": "Claude 功能：扩展思考、图片与 PDF、引用、提示缓存、代码执行与 Files API",
+     "minutes": 74,
+     "ref": {
+      "url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "capi-mcp",
+     "title": "MCP：服务器与客户端、tools / resources / prompts",
+     "minutes": 120,
+     "ref": {
+      "url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "capi-rag",
+     "title": "RAG 与检索：分块、嵌入、BM25、多索引流水线",
+     "minutes": 120,
+     "ref": {
+      "url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "capi-claude-code",
+     "title": "Claude Code 与 computer use：安装、实战、接 MCP",
+     "minutes": 60,
+     "ref": {
+      "url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "capi-agents",
+     "title": "Agent 与工作流：并行、串联、路由，工作流 vs Agent，期末测验",
+     "minutes": 60,
+     "ref": {
+      "url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api"
+     },
+     "kind": "learn"
+    }
+   ],
+   "order": 18,
+   "tier": "upskill",
+   "requiredMinutes": 780
+  },
+  {
+   "id": "claude-code-action",
+   "track": "ai-agent",
+   "short": "Claude Code 实战",
+   "title": "Claude Code in Action（Anthropic 官方）",
+   "teacher": "Anthropic Academy",
+   "platform": "Anthropic Skilljar（免费）",
+   "role": "elective",
+   "roleLabel": "优先选学",
+   "links": [
+    {
+     "label": "Anthropic Skilljar 官方课（免费，需注册）",
+     "url": "https://anthropic.skilljar.com/claude-code-in-action",
+     "kind": "official",
+     "primary": true
+    },
+    {
+     "label": "入门版 Claude Code 101",
+     "url": "https://anthropic.skilljar.com/claude-code-101",
+     "kind": "official"
+    },
+    {
+     "label": "Coursera 版 Claude Code（Vanderbilt · Jules White，5 小时）",
+     "url": "https://www.coursera.org/learn/claude-code",
+     "kind": "docs"
+    }
+   ],
+   "note": "帖子第 24 条是 Coursera 上范德堡大学的 Claude Code 课；这里改收 Anthropic 官方免费的进阶课（长会话、CLAUDE.md、hooks、无头运行、GitHub Actions、验证），更贴合日常重度使用 Claude Code 的你。",
+   "outlineSource": "custom",
+   "outlineNote": "章节取自 Skilljar 官方目录；官方页未标时长，分钟为估计值",
+   "outline": [
+    {
+     "id": "cca-steer",
+     "title": "带得动：长会话的引导与控制",
+     "minutes": 20,
+     "ref": {
+      "url": "https://anthropic.skilljar.com/claude-code-in-action"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "cca-configure",
+     "title": "配置 Claude：CLAUDE.md、验证型 Skills、权限模式、Hooks",
+     "minutes": 60,
+     "ref": {
+      "url": "https://anthropic.skilljar.com/claude-code-in-action"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "cca-automate",
+     "title": "自动化重复工作：定时任务与无头模式、GitHub Actions 与代码评审",
+     "minutes": 30,
+     "ref": {
+      "url": "https://anthropic.skilljar.com/claude-code-in-action"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "cca-verify",
+     "title": "验证与分享：验证无人值守的运行、插件",
+     "minutes": 30,
+     "ref": {
+      "url": "https://anthropic.skilljar.com/claude-code-in-action"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "cca-quiz",
+     "title": "课程测验",
+     "minutes": 10,
+     "ref": {
+      "url": "https://anthropic.skilljar.com/claude-code-in-action"
+     },
+     "kind": "learn"
+    }
+   ],
+   "order": 19,
+   "tier": "upskill",
+   "requiredMinutes": 150
+  },
+  {
+   "id": "hf-agents",
+   "track": "ai-agent",
+   "short": "HF Agents 课",
+   "title": "Hugging Face Agents Course",
+   "teacher": "Hugging Face（Thomas Simonini 等）",
+   "platform": "Hugging Face Learn（免费，含认证）",
+   "role": "elective",
+   "roleLabel": "优先选学",
+   "links": [
+    {
+     "label": "课程主页（免费，可拿完成证书）",
+     "url": "https://huggingface.co/learn/agents-course/unit0/introduction",
+     "kind": "official",
+     "primary": true
+    },
+    {
+     "label": "GitHub 仓库 · Apache-2.0",
+     "url": "https://github.com/huggingface/agents-course",
+     "kind": "docs"
+    }
+   ],
+   "note": "帖子第 6 条。真课程、免费、有作业与认证，仓库 2026-12 仍在更新。先学 smolagents 就够，LlamaIndex 与 LangGraph 二选一或略过；需要会基础 Python。",
+   "outlineSource": "custom",
+   "outlineNote": "章节取自仓库 README 的单元表；官方未标时长，分钟为估计值",
+   "outline": [
+    {
+     "id": "hf-u0",
+     "title": "Unit 0 · 欢迎与课程说明",
+     "minutes": 20,
+     "ref": {
+      "url": "https://huggingface.co/learn/agents-course/unit0/introduction",
+      "label": "Unit 0"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "hf-u1",
+     "title": "Unit 1 · Agent 入门：定义、LLM、特殊 token",
+     "minutes": 90,
+     "ref": {
+      "url": "https://huggingface.co/learn/agents-course/unit1/introduction",
+      "label": "Unit 1"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "hf-u1b",
+     "title": "Bonus 1 · 为函数调用微调 LLM",
+     "minutes": 90,
+     "ref": {
+      "url": "https://huggingface.co/learn/agents-course/bonus-unit1/introduction",
+      "label": "Bonus 1"
+     },
+     "optional": true,
+     "kind": "learn"
+    },
+    {
+     "id": "hf-u2-smol",
+     "title": "Unit 2.1 · smolagents 框架",
+     "minutes": 120,
+     "ref": {
+      "url": "https://huggingface.co/learn/agents-course/unit2/smolagents/introduction",
+      "label": "Unit 2.1"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "hf-u2-llama",
+     "title": "Unit 2.2 · LlamaIndex 框架",
+     "minutes": 120,
+     "ref": {
+      "url": "https://huggingface.co/learn/agents-course/unit2/llama-index/introduction",
+      "label": "Unit 2.2"
+     },
+     "optional": true,
+     "kind": "learn"
+    },
+    {
+     "id": "hf-u2-lang",
+     "title": "Unit 2.3 · LangGraph 框架",
+     "minutes": 120,
+     "ref": {
+      "url": "https://huggingface.co/learn/agents-course/unit2/langgraph/introduction",
+      "label": "Unit 2.3"
+     },
+     "optional": true,
+     "kind": "learn"
+    },
+    {
+     "id": "hf-u2b",
+     "title": "Bonus 2 · 可观测与评估",
+     "minutes": 60,
+     "ref": {
+      "url": "https://huggingface.co/learn/agents-course/bonus-unit2/introduction",
+      "label": "Bonus 2"
+     },
+     "optional": true,
+     "kind": "learn"
+    },
+    {
+     "id": "hf-u3",
+     "title": "Unit 3 · Agentic RAG 用例",
+     "minutes": 90,
+     "ref": {
+      "url": "https://huggingface.co/learn/agents-course/unit3/agentic-rag/introduction",
+      "label": "Unit 3"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "hf-u4",
+     "title": "Unit 4 · 期末项目：做出、测试并认证你的 Agent",
+     "minutes": 120,
+     "ref": {
+      "url": "https://huggingface.co/learn/agents-course/unit4/introduction",
+      "label": "Unit 4"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "hf-u3b",
+     "title": "Bonus 3 · Agent 玩宝可梦",
+     "minutes": 60,
+     "ref": {
+      "url": "https://huggingface.co/learn/agents-course/bonus-unit3/introduction",
+      "label": "Bonus 3"
+     },
+     "optional": true,
+     "kind": "learn"
+    }
+   ],
+   "order": 20,
+   "tier": "upskill",
+   "requiredMinutes": 440
+  },
+  {
+   "id": "ms-agents",
+   "track": "ai-agent",
+   "short": "MS Agent 入门",
+   "title": "AI Agents for Beginners（微软）",
+   "teacher": "Microsoft",
+   "platform": "GitHub（免费 · MIT）",
+   "role": "elective",
+   "links": [
+    {
+     "label": "GitHub 仓库 · 19 课（00–18）",
+     "url": "https://github.com/microsoft/ai-agents-for-beginners",
+     "kind": "docs",
+     "primary": true
+    }
+   ],
+   "note": "帖子第 5 条。内容与 HF Agents 课有重叠，作备选：只在想系统补设计模式、MCP / A2A 协议、上下文工程、记忆和本地 Agent 时看对应课。14、15、16、18 课绑定微软自家平台，默认选读。",
+   "outlineSource": "custom",
+   "outlineNote": "章节取自仓库的 19 个课程目录；官方未标时长，分钟为估计值",
+   "outline": [
+    {
+     "id": "msa-00",
+     "title": "第 00 课 · 课程准备",
+     "minutes": 15,
+     "ref": {
+      "url": "https://github.com/microsoft/ai-agents-for-beginners/tree/main/00-course-setup",
+      "label": "00"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "msa-01",
+     "title": "第 01 课 · AI Agent 与用例简介",
+     "minutes": 25,
+     "ref": {
+      "url": "https://github.com/microsoft/ai-agents-for-beginners/tree/main/01-intro-to-ai-agents",
+      "label": "01"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "msa-02",
+     "title": "第 02 课 · Agent 框架一览",
+     "minutes": 25,
+     "ref": {
+      "url": "https://github.com/microsoft/ai-agents-for-beginners/tree/main/02-explore-agentic-frameworks",
+      "label": "02"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "msa-03",
+     "title": "第 03 课 · Agent 设计原则",
+     "minutes": 25,
+     "ref": {
+      "url": "https://github.com/microsoft/ai-agents-for-beginners/tree/main/03-agentic-design-patterns",
+      "label": "03"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "msa-04",
+     "title": "第 04 课 · 工具调用设计模式",
+     "minutes": 30,
+     "ref": {
+      "url": "https://github.com/microsoft/ai-agents-for-beginners/tree/main/04-tool-use",
+      "label": "04"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "msa-05",
+     "title": "第 05 课 · Agentic RAG",
+     "minutes": 30,
+     "ref": {
+      "url": "https://github.com/microsoft/ai-agents-for-beginners/tree/main/05-agentic-rag",
+      "label": "05"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "msa-06",
+     "title": "第 06 课 · 构建可信 Agent",
+     "minutes": 25,
+     "ref": {
+      "url": "https://github.com/microsoft/ai-agents-for-beginners/tree/main/06-building-trustworthy-agents",
+      "label": "06"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "msa-07",
+     "title": "第 07 课 · 规划设计",
+     "minutes": 25,
+     "ref": {
+      "url": "https://github.com/microsoft/ai-agents-for-beginners/tree/main/07-planning-design",
+      "label": "07"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "msa-08",
+     "title": "第 08 课 · 多 Agent 设计模式",
+     "minutes": 30,
+     "ref": {
+      "url": "https://github.com/microsoft/ai-agents-for-beginners/tree/main/08-multi-agent",
+      "label": "08"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "msa-09",
+     "title": "第 09 课 · Agent 的元认知",
+     "minutes": 25,
+     "ref": {
+      "url": "https://github.com/microsoft/ai-agents-for-beginners/tree/main/09-metacognition",
+      "label": "09"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "msa-10",
+     "title": "第 10 课 · 生产环境：可观测与评估",
+     "minutes": 30,
+     "ref": {
+      "url": "https://github.com/microsoft/ai-agents-for-beginners/tree/main/10-ai-agents-production",
+      "label": "10"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "msa-11",
+     "title": "第 11 课 · Agent 协议：MCP、A2A、NLWeb",
+     "minutes": 30,
+     "ref": {
+      "url": "https://github.com/microsoft/ai-agents-for-beginners/tree/main/11-agentic-protocols",
+      "label": "11"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "msa-12",
+     "title": "第 12 课 · Agent 的上下文工程",
+     "minutes": 30,
+     "ref": {
+      "url": "https://github.com/microsoft/ai-agents-for-beginners/tree/main/12-context-engineering",
+      "label": "12"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "msa-13",
+     "title": "第 13 课 · Agent 记忆",
+     "minutes": 30,
+     "ref": {
+      "url": "https://github.com/microsoft/ai-agents-for-beginners/tree/main/13-agent-memory",
+      "label": "13"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "msa-14",
+     "title": "第 14 课 · Microsoft Agent Framework",
+     "minutes": 30,
+     "ref": {
+      "url": "https://github.com/microsoft/ai-agents-for-beginners/tree/main/14-microsoft-agent-framework",
+      "label": "14"
+     },
+     "optional": true,
+     "kind": "learn"
+    },
+    {
+     "id": "msa-15",
+     "title": "第 15 课 · Computer Use Agent",
+     "minutes": 30,
+     "ref": {
+      "url": "https://github.com/microsoft/ai-agents-for-beginners/tree/main/15-browser-use",
+      "label": "15"
+     },
+     "optional": true,
+     "kind": "learn"
+    },
+    {
+     "id": "msa-16",
+     "title": "第 16 课 · 用 Microsoft Foundry 部署 Agent",
+     "minutes": 30,
+     "ref": {
+      "url": "https://github.com/microsoft/ai-agents-for-beginners/tree/main/16-deploying-scalable-agents",
+      "label": "16"
+     },
+     "optional": true,
+     "kind": "learn"
+    },
+    {
+     "id": "msa-17",
+     "title": "第 17 课 · 本地 Agent：Foundry Local + Qwen",
+     "minutes": 30,
+     "ref": {
+      "url": "https://github.com/microsoft/ai-agents-for-beginners/tree/main/17-creating-local-ai-agents",
+      "label": "17"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "msa-18",
+     "title": "第 18 课 · Agent 安全：加密回执",
+     "minutes": 25,
+     "ref": {
+      "url": "https://github.com/microsoft/ai-agents-for-beginners/tree/main/18-securing-ai-agents",
+      "label": "18"
+     },
+     "optional": true,
+     "kind": "learn"
+    }
+   ],
+   "order": 21,
+   "tier": "upskill",
+   "requiredMinutes": 405
+  },
+  {
+   "id": "prompt-eng-tutorial",
+   "track": "ai-agent",
+   "short": "提示工程互动教程",
+   "title": "Prompt Engineering Interactive Tutorial（Anthropic）",
+   "teacher": "Anthropic",
+   "platform": "GitHub / Google Sheets（免费）",
+   "role": "elective",
+   "links": [
+    {
+     "label": "GitHub 仓库（9 章 + 附录）",
+     "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+     "kind": "docs",
+     "primary": true
+    }
+   ],
+   "note": "帖子第 1 条。官方出品、练习式；但教程默认用 Claude 3 Haiku，跑的时候要换成当前可用的模型。API 开发课里已有提示工程章节，所以作选学：想练手或带学生做提示练习时再用。anthropics/courses 仓库已归档，不再收。",
+   "outlineSource": "custom",
+   "outlineNote": "章节取自仓库 README 目录；官方未标时长，分钟为估计值",
+   "outline": [
+    {
+     "id": "pet-1",
+     "title": "第 1 章 · 基本提示结构",
+     "minutes": 30,
+     "ref": {
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "label": "Ch1"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "pet-2",
+     "title": "第 2 章 · 清晰直接",
+     "minutes": 30,
+     "ref": {
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "label": "Ch2"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "pet-3",
+     "title": "第 3 章 · 指定角色",
+     "minutes": 30,
+     "ref": {
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "label": "Ch3"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "pet-4",
+     "title": "第 4 章 · 数据与指令分离",
+     "minutes": 30,
+     "ref": {
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "label": "Ch4"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "pet-5",
+     "title": "第 5 章 · 输出格式与代 Claude 开头",
+     "minutes": 30,
+     "ref": {
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "label": "Ch5"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "pet-6",
+     "title": "第 6 章 · 预先思考（逐步推理）",
+     "minutes": 30,
+     "ref": {
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "label": "Ch6"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "pet-7",
+     "title": "第 7 章 · 使用示例",
+     "minutes": 30,
+     "ref": {
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "label": "Ch7"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "pet-8",
+     "title": "第 8 章 · 避免幻觉",
+     "minutes": 30,
+     "ref": {
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "label": "Ch8"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "pet-9",
+     "title": "第 9 章 · 构建复杂提示（行业用例）",
+     "minutes": 45,
+     "ref": {
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "label": "Ch9"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "pet-app",
+     "title": "附录 · 链式提示、工具调用、搜索与检索",
+     "minutes": 45,
+     "ref": {
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "label": "附录"
+     },
+     "optional": true,
+     "kind": "learn"
+    }
+   ],
+   "order": 22,
+   "tier": "upskill",
+   "requiredMinutes": 285
+  },
+  {
+   "id": "mcp-advanced",
+   "track": "ai-agent",
+   "short": "MCP 进阶",
+   "title": "Model Context Protocol: Advanced Topics（Anthropic 官方）",
+   "teacher": "Anthropic Academy",
+   "platform": "Anthropic Skilljar（免费）",
+   "role": "elective",
+   "prereq": [
+    "claude-api"
+   ],
+   "links": [
+    {
+     "label": "Anthropic Skilljar 官方课（免费，需注册）",
+     "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics",
+     "kind": "official",
+     "primary": true
+    },
+    {
+     "label": "Coursera 版（约 3 小时）",
+     "url": "https://www.coursera.org/learn/model-context-protocol-advanced-topics",
+     "kind": "docs"
+    },
+    {
+     "label": "前置：Introduction to MCP",
+     "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol",
+     "kind": "official"
+    }
+   ],
+   "note": "帖子第 19 条的官方免费版。要先会 MCP 基础（Claude API 开发课的 MCP 一章，或官方 Introduction to MCP）；主要讲 sampling、通知、roots、STDIO 与 StreamableHTTP，要自己写 MCP 服务时再看。",
+   "outlineSource": "custom",
+   "outlineNote": "章节取自 Skilljar 官方目录；时长按 Coursera 版 3 个模块各约 1 小时，是估计值",
+   "outline": [
+    {
+     "id": "mcpa-core",
+     "title": "核心功能：Sampling、日志与进度通知、Roots",
+     "minutes": 60,
+     "ref": {
+      "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "mcpa-transport",
+     "title": "传输层：JSON 消息类型、STDIO、StreamableHTTP 及其状态",
+     "minutes": 60,
+     "ref": {
+      "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "mcpa-assess",
+     "title": "测验与收尾",
+     "minutes": 60,
+     "ref": {
+      "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics"
+     },
+     "kind": "learn"
+    }
+   ],
+   "order": 23,
+   "tier": "upskill",
+   "requiredMinutes": 180
+  },
+  {
+   "id": "karpathy-nn",
+   "track": "ai-agent",
+   "short": "Karpathy 神经网络",
+   "title": "Neural Networks: Zero to Hero（Andrej Karpathy）",
+   "teacher": "Andrej Karpathy",
+   "platform": "YouTube + GitHub（免费 · MIT）",
+   "role": "elective",
+   "links": [
+    {
+     "label": "GitHub 仓库与 8 讲 YouTube 索引",
+     "url": "https://github.com/karpathy/nn-zero-to-hero",
+     "kind": "docs",
+     "primary": true
+    },
+    {
+     "label": "第 1 讲视频",
+     "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
+     "kind": "video"
+    }
+   ],
+   "note": "帖子第 10 条。公认的好课，8 讲约 14.6 小时，适合想真正懂 Transformer 与语言模型原理的人；内容 2024 年后未更新但不过时。和 ESP32 / 端侧部署没有直接关系，所以选学；需要会 Python。",
+   "outlineSource": "custom",
+   "outlineNote": "章节取自仓库 README 的 8 讲；每讲时长为 YouTube 视频实际时长",
+   "outline": [
+    {
+     "id": "kz-1",
+     "title": "第 1 讲 · micrograd：反向传播从零写起",
+     "minutes": 146,
+     "ref": {
+      "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
+      "label": "第1讲"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "kz-2",
+     "title": "第 2 讲 · makemore：二元语言模型",
+     "minutes": 118,
+     "ref": {
+      "url": "https://www.youtube.com/watch?v=PaCmpygFfXo",
+      "label": "第2讲"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "kz-3",
+     "title": "第 3 讲 · makemore 2：MLP",
+     "minutes": 76,
+     "ref": {
+      "url": "https://www.youtube.com/watch?v=TCH_1BHY58I",
+      "label": "第3讲"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "kz-4",
+     "title": "第 4 讲 · makemore 3：激活、梯度与 BatchNorm",
+     "minutes": 116,
+     "ref": {
+      "url": "https://www.youtube.com/watch?v=P6sfmUTpUmc",
+      "label": "第4讲"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "kz-5",
+     "title": "第 5 讲 · makemore 4：手写反向传播",
+     "minutes": 115,
+     "ref": {
+      "url": "https://www.youtube.com/watch?v=q8SA3rM6ckI",
+      "label": "第5讲"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "kz-6",
+     "title": "第 6 讲 · makemore 5：WaveNet",
+     "minutes": 56,
+     "ref": {
+      "url": "https://www.youtube.com/watch?v=t3YJ5hKiMQ0",
+      "label": "第6讲"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "kz-7",
+     "title": "第 7 讲 · 从零写 GPT",
+     "minutes": 116,
+     "ref": {
+      "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+      "label": "第7讲"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "kz-8",
+     "title": "第 8 讲 · 从零写 GPT 分词器",
+     "minutes": 134,
+     "ref": {
+      "url": "https://www.youtube.com/watch?v=zduSFxRajkE",
+      "label": "第8讲"
+     },
+     "kind": "learn"
+    }
+   ],
+   "order": 24,
+   "tier": "upskill",
+   "requiredMinutes": 877
   }
  ],
  "route": {
@@ -3401,6 +4258,30 @@ window.COURSE_DATA = {
      ]
     ],
     "note": "LwIP 按需；江协是 STM32 备选"
+   },
+   {
+    "label": "选学 · AI 应用 / Agent",
+    "flow": "sequence",
+    "groups": [
+     [
+      "claude-api"
+     ],
+     [
+      "claude-code-action"
+     ],
+     [
+      "hf-agents",
+      "ms-agents"
+     ],
+     [
+      "mcp-advanced"
+     ],
+     [
+      "prompt-eng-tutorial",
+      "karpathy-nn"
+     ]
+    ],
+    "note": "全部选学、不计入进度；HF 与微软二选一即可"
    }
   ],
   "tip": "不必全学：石群 80 集只挑 1–9 章，LwIP 按需，STM32 只跟铁头山羊。",

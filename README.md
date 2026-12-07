@@ -1,12 +1,12 @@
 # 慢慢学 · 个人课程学习站
 
-单人自用的 ESP32 + 端侧 AI 教学学习站。17 门课分三层：
+单人自用的 ESP32 + 端侧 AI 教学学习站。24 门课分三层（其中 7 门 AI 应用 / Agent 选学课挂在「老师补强」下，不计入进度）：
 
 - **主线**：ESP32 + MicroPython、巴法 MQTT、asyncio；Python 入门是选学前置
 - **课堂与拓展**：Mind+、K230 视觉、ESP32-S3 AI 语音、Wokwi 仿真
 - **老师补强**：C、电路、模电、STM32、FreeRTOS、LwIP、硬件入门、PCB
 
-课单共 183 个章节、50 个外链。站点按章节勾选记进度，有「本周课表」并能导出 `.ics`，还有近 12 周的学习记录，可以通过 GitHub Gist 在多台设备间同步。补强课单来自 [SOURCE_COURSES.md](SOURCE_COURSES.md)，主线和课堂拓展是自己定的。
+课单共 247 个章节、64 个外链。站点按章节勾选记进度，有「本周课表」并能导出 `.ics`，还有近 12 周的学习记录，可以通过 GitHub Gist 在多台设备间同步。补强课单来自 [SOURCE_COURSES.md](SOURCE_COURSES.md)，主线和课堂拓展是自己定的。
 
 站点只用 HTML、CSS 和 JavaScript，没有构建步骤，也没有 npm 包、账户系统或服务器。页面不加载远程字体和第三方脚本。只有两种情况会访问外部站点：打开课程链接，以及配置同步后访问 `api.github.com`。
 
