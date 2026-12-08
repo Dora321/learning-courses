@@ -321,8 +321,24 @@
     }
 
     const counted = courses.filter((course) => course.tier === main.id && Model.counts(course)).map((course) => course.short);
-    const excluded = courses.filter((course) => !Model.counts(course)).map((course) => `${course.short}（${course.roleLabel || ROLE_NAMES[course.role]}）`);
-    $("scope-note").textContent = `大字只算主线 ${counted.length} 门（${counted.join("、")}），按课程时长加权。选读、跳过的章节和教学产出不计入；不计入的课程：${excluded.join("、")}。`;
+    const excluded = courses.filter((course) => !Model.counts(course));
+    const scope = $("scope-note");
+    scope.replaceChildren(
+      element("p", "scope-text", `大字只算主线 ${counted.length} 门（${counted.join("、")}），按课程时长加权。选读、跳过的章节和教学产出不计入。`)
+    );
+    if (excluded.length) {
+      const more = element("details", "scope-more");
+      more.append(element("summary", "", `不计入进度的 ${excluded.length} 门课程`));
+      const chips = element("ul", "scope-chips");
+      chips.setAttribute("aria-label", "不计入进度的课程");
+      for (const course of excluded) {
+        const chip = element("li", "scope-chip", course.short);
+        chip.append(element("small", "", course.roleLabel || ROLE_NAMES[course.role]));
+        chips.append(chip);
+      }
+      more.append(chips);
+      scope.append(more);
+    }
 
     const counts = { not_started: 0, in_progress: 0, done: 0 };
     courses.forEach((course) => { counts[statsOf(course.id).status] += 1; });
@@ -1293,6 +1309,95 @@
     applyFilter();
     attachEvents();
     setupSync();
+    setupNavSpy();
+    setupTheme();
+  }
+
+  // 外观切换：跟随系统 → 浅色 → 深色 循环。选择存 localStorage，默认跟随系统。
+  // <head> 里已有一段同样的读取逻辑用于避免首屏闪白，这里只管按钮与后续变化。
+  function setupTheme() {
+    const button = $("theme-toggle");
+    if (!button) return;
+    const KEY = "learning-courses-theme";
+    const root = document.documentElement;
+    const meta = $("theme-color");
+    const label = $("theme-label");
+    const query = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+    const order = ["auto", "light", "dark"];
+    const names = { auto: "跟随系统", light: "浅色", dark: "深色" };
+    const short = { auto: "自动", light: "浅色", dark: "深色" };
+    const colors = { light: "#d6d6d4", dark: "#161617" };
+
+    const read = () => {
+      try {
+        const value = localStorage.getItem(KEY);
+        return value === "light" || value === "dark" ? value : "auto";
+      } catch { return "auto"; }
+    };
+
+    const apply = () => {
+      const pref = read();
+      if (pref === "auto") delete root.dataset.theme;
+      else root.dataset.theme = pref;
+      const dark = pref === "dark" || (pref === "auto" && !!query && query.matches);
+      if (meta) meta.setAttribute("content", dark ? colors.dark : colors.light);
+      button.dataset.theme = pref;
+      if (label) label.textContent = short[pref];
+      button.setAttribute("aria-label", `外观：${names[pref]}，点击切换`);
+      button.title = `外观：${names[pref]}（点击切换）`;
+    };
+
+    button.addEventListener("click", () => {
+      const next = order[(order.indexOf(read()) + 1) % order.length];
+      try {
+        if (next === "auto") localStorage.removeItem(KEY);
+        else localStorage.setItem(KEY, next);
+      } catch { /* 存不了就只在本次会话生效 */ }
+      apply();
+    });
+
+    if (query) {
+      const onChange = () => { if (read() === "auto") apply(); };
+      if (query.addEventListener) query.addEventListener("change", onChange);
+      else if (query.addListener) query.addListener(onChange);
+    }
+    window.addEventListener("storage", (event) => { if (event.key === KEY) apply(); });
+
+    apply();
+  }
+
+  // 顶栏导航当前项：滚动时高亮所在分区。
+  // 纯增强：没有 IntersectionObserver 时导航仍可正常跳转。
+  function setupNavSpy() {
+    const links = [...document.querySelectorAll(".topnav a[href^='#']")];
+    if (!links.length || !("IntersectionObserver" in window)) return;
+    const sections = links
+      .map((link) => ({ link, section: document.querySelector(link.getAttribute("href")) }))
+      .filter((item) => item.section);
+    if (!sections.length) return;
+
+    const mark = (active) => {
+      for (const { link, section } of sections) {
+        if (section === active) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      }
+    };
+
+    const visible = new Map();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.set(entry.target, entry.intersectionRatio);
+          else visible.delete(entry.target);
+        }
+        if (!visible.size) return;
+        // 多个分区同时可见时，取文档顺序里最靠前的那个
+        const first = sections.find(({ section }) => visible.has(section));
+        if (first) mark(first.section);
+      },
+      { rootMargin: "-72px 0px -55% 0px", threshold: [0, 0.25, 0.5] }
+    );
+    for (const { section } of sections) observer.observe(section);
   }
 
   try { init(); }

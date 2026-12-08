@@ -3,13 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f8f8f9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#d6d6d4" id="theme-color">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="我的 ESP32 + 端侧 AI 教学学习站：主线、课堂拓展与老师补强，按工时记进度，本周课表可导出日历，进度可多端同步。">
   <title>慢慢学 · 个人课程学习站</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%234e55d6'/%3E%3Cpath d='M11 27.5c3-1.2 6-6.5 9-11.5 2.6 4.6 5.6 9.5 9 11.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='1.5' y='1.5' width='37' height='37' rx='10' fill='%23feca30' stroke='%23141414' stroke-width='3'/%3E%3Cpath d='M11 27.5c3-1.2 6-6.5 9-11.5 2.6 4.6 5.6 9.5 9 11.5' fill='none' stroke='%23141414' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    // 外观偏好先于渲染落定，避免手动选深色时首屏闪白。读不到存储就退化为跟随系统。
+    (function () {
+      var root = document.documentElement;
+      var meta = document.getElementById("theme-color");
+      var stored = null;
+      try { stored = localStorage.getItem("learning-courses-theme"); } catch (e) {}
+      if (stored === "light" || stored === "dark") root.dataset.theme = stored;
+      var dark = root.dataset.theme === "dark" ||
+        (!root.dataset.theme && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+      if (meta) meta.setAttribute("content", dark ? "#161617" : "#d6d6d4");
+    })();
+  </script>
   <script src="js/courses-data.js" defer></script>
   <script src="js/sync-config.js" defer></script>
   <script src="js/model.js" defer></script>
@@ -34,6 +46,12 @@
         <a href="#teaching">我正在教</a>
         <a href="#backup">备份</a>
       </nav>
+      <button type="button" class="theme-toggle" id="theme-toggle" data-theme="auto" aria-label="外观：跟随系统，点击切换" title="外观：跟随系统（点击切换）">
+        <svg class="theme-icon" data-icon="auto" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor" stroke="none"/></svg>
+        <svg class="theme-icon" data-icon="light" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.6v1.5M8 12.9v1.5M1.6 8h1.5M12.9 8h1.5M3.5 3.5l1 1M11.5 11.5l1 1M3.5 12.5l1-1M11.5 4.5l1-1"/></svg>
+        <svg class="theme-icon" data-icon="dark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.7A5.6 5.6 0 0 1 6.3 2.8a5.6 5.6 0 1 0 6.9 6.9z"/></svg>
+        <span class="theme-label" id="theme-label">自动</span>
+      </button>
       <button type="button" class="sync-pill" id="sync-open" data-sync data-phase="off" aria-haspopup="dialog" aria-controls="sync-dialog">
         <span class="sync-dot" aria-hidden="true"></span><span id="sync-short">未同步</span>
       </button>
@@ -61,7 +79,7 @@
             </div>
             <ul class="tier-figures" id="tier-figures" aria-label="其他分区进度"></ul>
           </div>
-          <p class="scope-note" id="scope-note"></p>
+          <div class="scope-note" id="scope-note" aria-label="进度统计范围"></div>
           <dl class="stats">
             <div class="stat" data-stat="done"><dt>已完成</dt><dd id="done-count">0</dd></div>
             <div class="stat" data-stat="in_progress"><dt>学习中</dt><dd id="active-count">0</dd></div>
