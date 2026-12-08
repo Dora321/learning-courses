@@ -153,7 +153,7 @@ async function functional(page, name, downloads) {
     scopeNote: document.getElementById("scope-note").textContent
   })`);
   check(!layout.banner, "页面加载无错误横幅");
-  check(layout.cards === 24, "渲染 24 门课程卡", layout.cards);
+  check(layout.cards === 26, "渲染 26 门课程卡", layout.cards);
   check(layout.steps === 4 && layout.branches === 3 && !layout.emptyBranch, "路线 4 步 + 3 条分支，无空框", layout);
   check(layout.cells === 84, "热力图 12 周 × 7 天", layout.cells);
   check(layout.tiers && layout.order === "tier-main,teaching,tier-extend,tier-upskill", "三层 + 「我正在教」在主线下方", layout.order);
@@ -237,7 +237,7 @@ async function functional(page, name, downloads) {
     others: [...document.querySelectorAll(".track-group")].filter((node) => node.open).length,
     ui: JSON.parse(localStorage.getItem(${JSON.stringify(UI_KEY)}) || "{}").groups
   })`);
-  check(restored.visible === 24 && restored.stm32 && restored.others === 1, "回到「全部」恢复原来的折叠状态", restored);
+  check(restored.visible === 26 && restored.stm32 && restored.others === 1, "回到「全部」恢复原来的折叠状态", restored);
   check(JSON.stringify(restored.ui) === JSON.stringify({ stm32: true }), "只记住手动开合，筛选没有污染偏好", restored.ui);
 
   // 挑课弹窗与同步弹窗

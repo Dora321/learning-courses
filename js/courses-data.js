@@ -4182,6 +4182,131 @@ window.COURSE_DATA = {
    "order": 24,
    "tier": "upskill",
    "requiredMinutes": 877
+  },
+  {
+   "id": "ai-fluency-pk12-educators",
+   "track": "ai-agent",
+   "short": "pK-12 教师 AI 素养",
+   "title": "AI Fluency for pK–12 Educators（Anthropic × Teach For America）",
+   "teacher": "Claude Academy（Anthropic）",
+   "platform": "Claude Academy（免费）",
+   "role": "elective",
+   "links": [
+    {
+     "label": "Claude Academy 官方课（免费，登录保存进度）",
+     "url": "https://academy.claude.com/courses/ai-fluency-for-k-12-educators",
+     "kind": "official",
+     "primary": true
+    }
+   ],
+   "note": "Anthropic 与 Teach For America 合作的官方免费课，围绕 4D 框架（Delegation 委派、Description 描述、Discernment 辨别、Diligence 尽责）讲老师怎样负责任地和 AI 协作。适合小学科创老师：直接对应备课、做分层教学材料、保护学生数据和把握课堂 AI 伦理，也方便给自己的 AI 单元定一套说法。全英文。",
+   "outlineSource": "custom",
+   "outlineNote": "章节按 Claude Academy 官方目录的模块分组（10 课 + 1 测验）；总时长取官方标注 2 小时 45 分（页面显示约 3 小时），各模块分钟按课时数摊分，是估计值",
+   "outline": [
+    {
+     "id": "pk12-made",
+     "title": "课程是怎么做出来的",
+     "minutes": 15,
+     "ref": {
+      "url": "https://academy.claude.com/courses/ai-fluency-for-k-12-educators/how-this-course-was-made"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "pk12-intro-4d",
+     "title": "入门与 AI 素养框架：欢迎、4D 框架、动手探索",
+     "minutes": 45,
+     "ref": {
+      "url": "https://academy.claude.com/courses/ai-fluency-for-k-12-educators/welcome-to-ai-fluency-for-k-12-educators"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "pk12-how-ai-works",
+     "title": "AI 如何工作：能力与局限（含 next-token 模拟器）",
+     "minutes": 15,
+     "ref": {
+      "url": "https://academy.claude.com/courses/ai-fluency-for-k-12-educators/ai-capabilities-and-limitations"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "pk12-responsible",
+     "title": "负责任地使用 AI：高质量输出、伦理与负责任使用、AI 宪法与教学法",
+     "minutes": 45,
+     "ref": {
+      "url": "https://academy.claude.com/courses/ai-fluency-for-k-12-educators/ethics-responsible-use"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "pk12-together",
+     "title": "综合运用：把 4D 框架用到自己工作中的真实任务",
+     "minutes": 15,
+     "ref": {
+      "url": "https://academy.claude.com/courses/ai-fluency-for-k-12-educators/tying-it-all-together"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "pk12-conclusion",
+     "title": "结课与徽章：总结与延伸、课程测验",
+     "minutes": 30,
+     "ref": {
+      "url": "https://academy.claude.com/courses/ai-fluency-for-k-12-educators/closure-and-enrichment"
+     },
+     "kind": "learn"
+    }
+   ],
+   "order": 25,
+   "tier": "upskill",
+   "requiredMinutes": 165
+  },
+  {
+   "id": "ai-fluency-pk12-trainer",
+   "track": "ai-agent",
+   "short": "pK-12 教师培训",
+   "title": "AI Fluency for pK-12 Train the Trainer（Anthropic × AFT）",
+   "teacher": "Claude Academy（Anthropic）",
+   "platform": "Claude Academy（免费）",
+   "role": "elective",
+   "prereq": [
+    "ai-fluency-pk12-educators"
+   ],
+   "links": [
+    {
+     "label": "Claude Academy 官方课（免费，登录保存进度）",
+     "url": "https://academy.claude.com/courses/ai-fluency-for-pk-12-train-the-trainer",
+     "kind": "official",
+     "primary": true
+    }
+   ],
+   "note": "Anthropic 与美国教师联合会（AFT）合作的官方免费课，是 pK-12 教师 AI 素养课的教师培训版，附一套可直接开讲的工作坊材料：幻灯片、主持指南、学员手册和按学段设计的练习。适合小学科创老师和机构创始人：可以直接拿来给校内同事或机构老师做 AI 素养培训。建议先学完上一门。全英文。",
+   "outlineSource": "custom",
+   "outlineNote": "章节按 Claude Academy 官方目录的模块分组（4 课）；总时长取官方标注 48 分钟（页面显示 45 分钟），各模块分钟按课时数摊分，是估计值",
+   "outline": [
+    {
+     "id": "ttt-intro",
+     "title": "从学习者到培训者",
+     "minutes": 12,
+     "ref": {
+      "url": "https://academy.claude.com/courses/ai-fluency-for-pk-12-train-the-trainer/introduction-from-learner-to-trainer"
+     },
+     "kind": "learn"
+    },
+    {
+     "id": "ttt-kit",
+     "title": "教师培训工具包：怎么用这套材料、幻灯片与主持指南、学员手册",
+     "minutes": 36,
+     "ref": {
+      "url": "https://academy.claude.com/courses/ai-fluency-for-pk-12-train-the-trainer/how-to-use-the-kit"
+     },
+     "kind": "learn"
+    }
+   ],
+   "order": 26,
+   "tier": "upskill",
+   "requiredMinutes": 48
   }
  ],
  "route": {
@@ -4279,9 +4404,13 @@ window.COURSE_DATA = {
      [
       "prompt-eng-tutorial",
       "karpathy-nn"
+     ],
+     [
+      "ai-fluency-pk12-educators",
+      "ai-fluency-pk12-trainer"
      ]
     ],
-    "note": "全部选学、不计入进度；HF 与微软二选一即可"
+    "note": "全部选学、不计入进度；HF 与微软二选一即可；两门 pK-12 教师课面向老师本人的 AI 素养与教师培训"
    }
   ],
   "tip": "不必全学：石群 80 集只挑 1–9 章，LwIP 按需，STM32 只跟铁头山羊。",
